@@ -1,0 +1,97 @@
+/* Results mosaic: a film still and four evidence tiles. */
+.research-dashboard {
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(230px,auto));
+  gap:14px;
+  margin:0 0 clamp(56px,7vw,100px);
+}
+.research-visual {
+  position:relative; grid-row:1/3; min-height:500px; isolation:isolate;
+  display:flex;align-items:flex-end;overflow:hidden;border-radius:22px;
+  background:#214537;color:white;padding:clamp(25px,3.5vw,48px);
+}
+.research-visual img {
+  position:absolute; inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:61% center;z-index:-2;transition:transform 1.5s cubic-bezier(.22,1,.36,1);
+}
+.research-visual::after {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,#071d12e6 0%,#112c24a0 42%,#0c251b1a 84%);
+}
+.research-visual:hover img {transform:scale(1.045)}
+.research-visual-content {padding-bottom:15px;max-width:430px}
+.research-visual h3 {font-size:clamp(31px,3.7vw,56px);line-height:1.13;letter-spacing:-.045em;font-weight:760;margin:0 0 18px;text-shadow:0 2px 12px #0a2b1b55}
+.research-visual p {color:#eaf2e9;line-height:1.75;margin:0 0 24px;font-size:16px;}
+.research-visual-link {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 24px;color:#fff;text-decoration:none;background:#ffffff22;border:1px solid #ffffffa6;border-radius:3px;font-size:14px;font-weight:650;transition:background .2s}
+.research-visual-link:hover {background:#ffffff3b}
+.research-visual-caption {position:absolute;right:14px;top:14px;font-size:12px;color:#fff;background:#0b241e8c;border-radius:4px;padding:3px 9px}
+.research-stat {
+  position:relative; display:flex; flex-direction:column;justify-content:center;
+  min-width:0;min-height:230px;padding:clamp(20px,2.3vw,35px);
+  border-radius:20px;border:1px solid transparent;color:#1c3b2e;text-decoration:none;
+  transition:box-shadow .28s,background-color .28s,border-color .28s;
+}
+.stat-classification {background:#eaf1e9}
+.stat-f1 {background:#f8faf7;border-color:#e4e9e2}
+.stat-yield {background:#f4f7f2;border-color:#e1e9de}
+.stat-integration {background:#153f32;color:#fff}
+.stat-context {display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;font-weight:700;letter-spacing:.01em;color:#546d5e; margin-bottom:17px}
+.stat-context span {font-size:12px;white-space:nowrap;line-height:1;font-weight:600;letter-spacing:.01em;}
+.stat-integration .stat-context {color:#bbd8c4}
+.stat-number {display:flex;align-items:baseline;gap:4px;font-size:clamp(39px,4.2vw,67px);line-height:1.03;font-weight:780;letter-spacing:-.065em;font-variant-numeric:tabular-nums;color:#286249;white-space:nowrap;}
+.stat-f1 .stat-number {color:#163b2f}
+.stat-integration .stat-number {color:#d9eeac}
+.stat-number small {font-size:.40em;letter-spacing:0;font-weight:720}
+.research-stat h4 {font-size:clamp(16px,1.5vw,20px);line-height:1.4;font-weight:720;margin:13px 0 4px}
+.research-stat p {font-size:13px;line-height:1.5;margin:0;color:#566b5d}
+.stat-integration p {color:#c6ddcc}
+.stat-detail {font-size:12px;font-weight:650;margin-top:16px;text-decoration:underline;text-underline-offset:4px;color:inherit;}
+.research-stat:hover {border-color:#a1b7a5;box-shadow:0 8px 22px #16392d14;}
+.stat-integration:hover {background:#1c5140;}
+#results .result-panel {scroll-margin-top:14px}
+#results .metric-card strong, #results .month-col strong, #results .county-bar-label span,
+#results .county-improvement strong, #results .county-improvement b {font-variant-numeric:tabular-nums}
+.result-reveal.motion-in {animation:result-appear .85s cubic-bezier(.2,.78,.26,1) both}
+@keyframes result-appear {from{opacity:0;transform:translateY(27px)}to{opacity:1;transform:translateY(0)}}
+.research-stat.motion-in:nth-child(2) {animation-delay:.06s}
+.research-stat.motion-in:nth-child(3) {animation-delay:.12s}
+.research-stat.motion-in:nth-child(4) {animation-delay:.10s}
+.research-stat.motion-in:nth-child(5) {animation-delay:.16s}
+.motion-column {animation:result-column .8s cubic-bezier(.22,1,.36,1) both;transform-origin:bottom center;}
+.stackbar.neg.motion-column {transform-origin:top center}
+@keyframes result-column {from{transform:translateX(-50%) scaleY(0)}to{transform:translateX(-50%) scaleY(1)}}
+.motion-bar {animation:result-bar .9s cubic-bezier(.22,1,.36,1) both;transform-origin:left center}
+@keyframes result-bar {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.result-visual-number {display:inline;}
+.result-sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media (max-width:1050px) {
+ .research-dashboard {grid-template-columns:1.1fr 1fr 1fr;gap:12px;}
+ .research-stat {padding:20px}
+ .stat-number {font-size:clamp(36px,4.8vw,58px)}
+ .stat-context {margin-bottom:14px}
+}
+@media (max-width:820px) {
+ .research-dashboard {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:12px}
+ .research-visual {grid-column:1/-1;grid-row:auto;min-height:340px;align-items:flex-end;padding:30px;}
+ .research-visual img {object-position:center 58%}
+ .research-stat {min-height:220px;}
+ .stat-number {font-size:clamp(38px,7vw,63px)}
+ .research-visual h3 br {display:none}
+}
+@media (max-width:420px) {
+ .research-dashboard {gap:9px}
+ .research-visual {min-height:320px;padding:24px;border-radius:15px}
+ .research-stat {padding:17px 13px;min-height:202px;border-radius:13px;justify-content:flex-start}
+ .stat-number {font-size:clamp(33px,9.5vw,44px)}
+ .stat-context {font-size:12px;margin-bottom:12px;gap:5px}
+ .stat-context span {font-size:11px}
+ .research-stat h4 {font-size:15px;margin-top:10px}
+ .research-stat p {font-size:12px}
+ .stat-detail {margin-top:auto;padding-top:10px}
+}
+@media (prefers-reduced-motion:reduce) {
+ .research-dashboard *, .motion-column,.motion-bar {animation:none!important;transition:none!important}
+}
+/* Preserve the typography of the existing numeric metric while animating it. */
+#results .result-visual-number {display:inline!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;}

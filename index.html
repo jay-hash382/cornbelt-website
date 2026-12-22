@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="以美國玉米帶為例，從一個真實衛星像元探索 Transformer 作物分類與 Cubist 季中單產預測。"><title>「玉」測產量？｜衛星遙測互動研究展</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="film-style.css"><link rel="stylesheet" href="results-motion.css"><link rel="preload" as="image" href="assets/hero-film-poster.webp"></head>
+<body>
+<header id="siteHeader" class="on-film">
+  <a class="brand" href="#home" aria-label="「玉」測產量？首頁"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>「玉」測產量？</span></a>
+  <nav id="siteNav" aria-label="研究章節"><a href="#transformer">Transformer</a><a href="#cubist">Cubist</a><a href="#results">研究成果</a></nav>
+  <div class="header-actions"><button id="mode" class="outline" aria-pressed="false">發表模式</button><button id="menuToggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="開啟選單"><i></i><i></i></button></div>
+  <div class="reading-progress" aria-hidden="true"><i id="readingProgress"></i></div>
+</header>
+<main>
+<section id="home" class="hero chapter" aria-label="研究開場">
+  <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-film-poster.webp" aria-label="使用者提供的農田空拍影片"><source src="assets/hero-film.mp4" type="video/mp4"></video>
+  <div class="hero-inner">
+    <div class="kicker">REMOTE SENSING <span></span> CORN BELT</div>
+    <h1>「玉」測產量？</h1>
+    <p class="hero-subtitle">以美國玉米帶為例</p>
+    <div class="hero-actions"><a class="primary" href="#transformer">探索研究</a><a class="secondary" href="#results">研究成果</a></div>
+  </div>
+  <div class="hero-bottom"><a class="scroll-cue" href="#transformer"><span aria-hidden="true"></span>向下探索</a></div>
+</section>
+<section class="chapter dark" id="transformer"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Transformer · 作物分類</p><h2>如何辨識哪裡是玉米田？</h2></div></div>
+<div class="lab"><div class="lab-top"><div id="trTabs" class="steps" role="group" aria-label="Transformer 教學步驟"></div><div class="progress-track"><div id="trProgress"></div></div></div>
+<div class="lab-body" id="trBody" aria-live="polite"></div><div class="lab-foot"><button id="trPrev" class="outline">上一步</button><span id="trCount"></span><button id="trNext" class="primary">下一步</button></div></div>
+</div></section>
+<section class="chapter light" id="cubist"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Cubist · 單產預測</p><h2>從玉米遮罩，<br>走向收穫量。</h2></div><p>HLS 負責找出玉米田；MODIS 提供植生與地表溫度。兩者透過空間網格對應，而不是共用相同反射率。</p></div>
+<div class="lab light-lab"><div class="lab-top"><div class="steps" id="cuTabs" role="group" aria-label="Cubist 教學步驟"></div><div class="progress-track"><div id="cuProgress"></div></div></div><div class="lab-body" id="cuBody" aria-live="polite"></div><div class="lab-foot"><button id="cuPrev" class="outline">上一步</button><span id="cuCount"></span><button id="cuNext" class="primary">下一步</button></div></div>
+</div></section>
+<section class="chapter light results-section" id="results"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">研究成果 · 2023</p><h2>逐月比較，<br>讓驗證說話。</h2></div></div>
+<div class="research-dashboard" aria-label="2023 年研究成果重點">
+  <div class="research-visual result-reveal">
+    <img src="assets/hero-film-poster.webp" alt="" loading="lazy">
+    <div class="research-visual-content">
+      <h3>看見作物，<br>預測收穫。</h3>
+      <p>從季中玉米田分類，到郡級單產預測。透過實際驗證，評估衛星遙測的可行性。</p>
+      <a href="#classification-detail" class="research-visual-link">探索詳細成果</a>
+    </div>
+  </div>
+  <a class="research-stat stat-classification result-reveal" href="#classification-detail" data-select="#classTabs button[data-index='2']" aria-label="2023 年 8 月，整體分類準確率 82.35%，查看分類結果">
+    <div class="stat-context">玉米田分類<span>8 月底</span></div>
+    <div class="stat-number"><span data-count>82.35</span><small>%</small></div>
+    <h4>整體分類準確率</h4><p>T14TQR 局部研究區</p>
+    <span class="stat-detail">查看分類結果</span>
+  </a>
+  <a class="research-stat stat-f1 result-reveal" href="#classification-detail" data-select="#classTabs button[data-index='1']" aria-label="2023 年 7 月，玉米 F1-score 0.942，查看分類結果">
+    <div class="stat-context">玉米田分類<span>7 月底</span></div>
+    <div class="stat-number"><span data-count>0.942</span></div>
+    <h4>玉米 F1-score</h4><p>三期分類中最高</p>
+    <span class="stat-detail">查看分類結果</span>
+  </a>
+  <a class="research-stat stat-yield result-reveal" href="#yield-detail" data-select="#metricTabs button[data-metric='r2']" data-month-select="8" aria-label="2023 年十州獨立回溯驗證，10 月底預測 R² 0.784，查看單產結果">
+    <div class="stat-context">單產預測<span>10 月底</span></div>
+    <div class="stat-number"><span data-count>0.784</span></div>
+    <h4>預測 R²</h4><p>十州 · 620 個有效郡</p>
+    <span class="stat-detail">查看單產結果</span>
+  </a>
+  <a class="research-stat stat-integration result-reveal" href="#integration-detail" data-select="#countyTabs button[data-index='2']" aria-label="Stevens County 2023 年 8 月，單產絕對誤差減少 72.20%，查看模型整合結果">
+    <div class="stat-context">模型整合<span>8 月底</span></div>
+    <div class="stat-number"><span data-count>72.20</span><small>%</small></div>
+    <h4>單產絕對誤差減少</h4><p>Stevens County · 相較 2022 CDL 遮罩</p>
+    <span class="stat-detail">查看整合結果</span>
+  </a>
+</div>
+<div class="result-panel" id="classification-detail"><div class="panel-heading"><div><h3>玉米田分類｜T14TQR</h3><p>512 × 512 像元 · 2023 最終 CDL 僅作事後分類驗證</p></div><div class="seg" id="classTabs"><button data-index="0" class="active">6 月</button><button data-index="1">7 月</button><button data-index="2">8 月</button><button data-index="3">7 月 ICDL</button></div></div><div class="class-layout"><div><img class="result-map" id="classMap" src="assets/error-0.webp" alt="2023 年 6 月玉米分類誤差空間分布"><div class="maplegend"><span><i style="background:#208261"></i>正確玉米</span><span><i style="background:#ca5338"></i>誤判</span><span><i style="background:#7461b4"></i>漏判</span><span><i style="background:#d7e0dd"></i>正確非玉米</span></div></div><div id="classMetrics" class="class-metrics"></div></div></div>
+<div class="result-panel" id="yield-detail"><div class="panel-heading"><div><h3>Johnson（2014）方法重現｜郡級單產</h3><p>2017–2022 年訓練 · 2023 年十州獨立回溯驗證</p></div><div class="seg" id="metricTabs"><button data-metric="r2" class="active">預測 R²</button><button data-metric="rmse">RMSE</button><button data-metric="mae">MAE</button></div></div><div id="monthChart" class="month-chart"></div><div class="detail-readout" id="monthDetail"></div></div>
+<div class="result-panel" id="integration-detail"><div class="panel-heading"><div><h3>模型整合｜Stevens County</h3><p>2023 年 6–8 月 · 全郡季中回溯驗證</p></div><span class="tag">三期驗證完成</span></div><p class="county-method"><strong>模擬當年度 CDL 尚未發布：</strong>固定使用 2022 年 CDL，與同期 2023 年 Transformer 遮罩比較。兩者使用相同 2023 年 MODIS、90% 玉米純度門檻及當月 Cubist 模型；不重新訓練，2023 年 NASS 年度單產僅供事後評估。</p>
+<div id="countyTabs" class="choice-row" role="group" aria-label="Stevens County 預測截止日"><button data-index="0" aria-pressed="false">6 月 30 日</button><button data-index="1" aria-pressed="false">7 月 31 日</button><button data-index="2" aria-pressed="true">8 月 31 日</button></div>
+<div class="county-layout"><div><p class="county-map-caption" id="countyMapCaption">2023 年 8 月 31 日｜拖曳分隔線比較兩種遮罩</p><div id="wipe" class="wipe county-sprite"><div id="wipeBase" class="county-sprite-layer" role="img" aria-label="2022 年最終 CDL 玉米遮罩，三期固定"><img src="assets/county-masks-2022cdl.webp" alt=""></div><div id="wipeTop" class="county-sprite-layer" role="img" aria-label="2023 年 8 月底 Transformer 玉米遮罩"><img src="assets/county-masks-2022cdl.webp" alt=""></div><div id="wipeLine"></div><span class="leftlabel">2022 CDL</span><span class="rightlabel">Transformer</span></div><label class="range-label">2022 CDL / 2023 Transformer 比較 <input id="wipeSlider" type="range" min="0" max="100" value="50" aria-label="調整兩張玉米遮罩的比較比例"></label><div class="maplegend"><span><i style="background:#227d55"></i>玉米</span><span><i style="background:#e0e4d9"></i>其他土地</span></div></div>
+<div id="countyResult"><div class="county-actual"><span>USDA NASS 實際單產</span><strong>195.30 <small>bu/ac</small></strong></div><div id="countyBars"></div><div id="countyImprovement" class="county-improvement" aria-live="polite"></div><p class="insight" id="countyInsight"></p><p class="small">相對改善 =（2022 CDL 絕對誤差 − Transformer 絕對誤差）÷ 2022 CDL 絕對誤差。顯示值依提供之驗證結果四捨五入。</p></div></div>
+<div class="county-trend"><div><h4>季中單產預測變化</h4><p>Transformer 三期均更接近 NASS 年度單產；7 月絕對誤差減少最多（43.91 bu/ac），8 月相對改善最大（72.20%）。兩種遮罩皆於 8 月底最接近實際值。本結果限 Stevens County 2023 年，不能直接推廣到整個玉米帶。</p></div><img src="assets/county-yield-2022cdl.webp" alt="Stevens County 2023 年 6、7、8 月底的預測單產折線圖；2022 CDL 為 140.20、93.31、143.17，Transformer 為 153.51、137.21、180.81，USDA NASS 實測為 195.30 bu/ac。" loading="lazy"><p class="small"><a href="assets/county_comparison_2022cdl_2023transformer.csv" download>下載三期郡級驗證摘要（CSV）</a></p></div>
+<details class="raw"><summary>查看三期遮罩分布原圖</summary><img class="county-full-map" src="assets/county-masks-2022cdl.webp" alt="Stevens County 2023 年 6、7、8 月的 2022 年固定 CDL 及同期 2023 Transformer 玉米田遮罩對照" loading="lazy"></details><p class="small"><a href="https://www.nass.usda.gov/Research_and_Science/Cropland/metadata/metadata_mn22.htm">USDA 2022 CDL 資料說明</a> · 回溯以觀測截止日為準，不等同嚴格的歷史發布時間回測。</p></div>
+</div></section>
+</main><footer><div><strong>「玉」測產量？｜美國玉米帶遙測研究</strong><p>Zhang et al.（2025） · Johnson（2014） · NASA HLS/MODIS · USDA NASS/CDL</p></div><div><a href="https://doi.org/10.1016/j.rse.2025.114950" target="_blank" rel="noopener">Zhang（2025）</a> · <a href="https://www.nass.usda.gov/Research_and_Science/Cropland/docs/JohnsonRSE14_Yield.pdf" target="_blank" rel="noopener">Johnson（2014）</a></div></footer>
+<div id="presentControls" hidden><button id="presentPrev" class="outline">上一章</button><span id="presentName"></span><button id="presentNext" class="primary">下一章</button></div>
+<script src="data.js"></script><script src="app.js"></script><script src="film.js"></script><script src="results-motion.js"></script>
+</body></html>
