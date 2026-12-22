@@ -63,16 +63,14 @@ let countyPeriod=2;
 const signed=(v,n=2)=>(v<0?'−':v>0?'+':'')+fmt(Math.abs(v),n);
 function countyRender(i){
  countyPeriod=i;
- const data=countyPeriods[i], [cdl,tr]=data.rows, delta=tr.yieldValue-cdl.yieldValue, month=Number(data.date.slice(5,7)), day=Number(data.date.slice(8));
+ const data=countyPeriods[i], [cdl,tr]=data.rows, delta=tr.yieldValue-cdl.yieldValue, month=Number(data.date.slice(5,7));
  document.querySelectorAll('#countyTabs button').forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j?'true':'false')});
- $('countyMapCaption').textContent='2023 年 '+month+' 月 '+day+' 日｜拖曳分隔線比較兩種遮罩';
  // Crop the supplied six-panel map by CSS; preserve original pixels and plot extent.
  const panelWidth=576,panelHeight=561;
  [$('wipeBase'),$('wipeTop')].forEach((layer,j)=>{const img=layer.querySelector('img');img.style.width=(2048/panelWidth*100)+'%';img.style.left=-(countyBounds[i]/panelWidth*100)+'%';img.style.top=-((j?719:90)/panelHeight*100)+'%';});
  $('wipeTop').setAttribute('aria-label','2023 年 '+month+' 月底 Transformer 玉米遮罩');
  $('countyBars').innerHTML=data.rows.map((r,j)=>'<div class="county-bar-label"><b>'+r.mask+' 遮罩</b><span>'+fmt(r.yieldValue)+' bu/ac</span></div><div class="countybar '+(j?'teal':'')+'"><i style="width:'+(r.yieldValue/200*100)+'%"></i><b title="USDA '+fmt(data.nass)+'"></b></div><div class="county-bar-error">誤差 '+signed(r.error)+' bu/ac（'+signed(r.error/data.nass*100)+'%）</div>').join('');
  $('countyImprovement').innerHTML='<span>Transformer 絕對誤差減少</span><strong>'+fmt(data.reductionPct)+'%</strong><b>'+fmt(data.reduction)+' bu/ac</b>';
- $('countyInsight').innerHTML='在同一預測截止日，<b>Transformer 較 2022 CDL 更接近 NASS</b>，但兩者皆低估實際單產。';
 }
 $('wipeSlider').oninput=e=>{const x=+e.target.value;$('wipeTop').style.clipPath='inset(0 0 0 '+x+'%)';$('wipeLine').style.left=x+'%'};
 document.querySelectorAll('#countyTabs button').forEach(b=>b.onclick=()=>countyRender(+b.dataset.index));countyRender(2);
