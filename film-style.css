@@ -19,8 +19,8 @@ header nav a {font-size:15px; font-weight:650; color:inherit; opacity:.78; borde
 header nav a:hover,header nav a.active {opacity:1; color:inherit; border-color:#43845f}
 header.on-film nav a.active,header.on-film nav a:hover {border-color:#fff}
 .header-actions {display:flex; align-items:center; gap:16px; flex:none}
-header #mode {border:1px solid currentColor;border-radius:2px;padding:10px 17px;font-weight:650; font-size:14px; min-height:42px;}
-header #mode:hover {background:#6e99792e;}
+
+
 #menuToggle {display:none; color:inherit; background:none; border:0; padding:10px; width:44px; height:44px}
 #menuToggle i {display:block; width:24px; height:1.5px;background:currentColor;margin:7px auto;transition:transform .2s}
 #menuToggle[aria-expanded="true"] i:first-child {transform:translateY(4px) rotate(45deg)}
@@ -87,12 +87,12 @@ header.on-film .reading-progress {display:none}
 .conclusion p {margin:0;max-width:750px}
 .conclusion .primary {justify-self:start}
 footer {padding:40px var(--content-pad);background:#0b241e;}
-.presenting header {background:#fff;color:var(--ink)}
-.presenting header.on-film {color:#fff;background:linear-gradient(180deg,#10282088,transparent)}
-.presenting .chapter.current {padding-top:calc(var(--header-h) + 32px)}
-.presenting .hero.current {padding-top:var(--header-h);height:100svh;min-height:100svh;padding-bottom:0;}
-.presenting .hero.current .hero-bottom {bottom:92px;}
-.presenting .hero.current .hero-inner {padding-bottom:max(180px,22vh)}
+
+
+
+
+
+
 @media(max-width:1050px) {
   :root{--header-h:68px;--content-pad:clamp(20px,5vw,56px)}
   header {gap:15px}
@@ -107,7 +107,7 @@ footer {padding:40px var(--content-pad);background:#0b241e;}
   header.menu-open,header.menu-open.on-film {background:white;color:var(--ink)}
   header.menu-open nav {display:flex;flex-direction:column;align-items:stretch;}
   header.menu-open nav a {display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);opacity:1}
-  .presenting header #menuToggle,.presenting header nav{display:none}
+  
   .section-head {grid-template-columns:1fr;gap:20px}
   .region-layout{grid-template-columns:1fr;gap:20px}
   .hero-inner {padding-bottom:136px}
@@ -127,7 +127,7 @@ footer {padding:40px var(--content-pad);background:#0b241e;}
   .brand-icon{width:23px;height:24px;gap:3px}
   .brand-icon i{width:5px}
   .brand-icon i:nth-child(3){height:24px}
-  header #mode{font-size:12px;padding:8px 9px;min-height:36px}
+  
   .header-actions{gap:3px}
   .hero-inner{padding-bottom:130px;}
   .hero .kicker{margin-bottom:18px;letter-spacing:.16em}
@@ -140,7 +140,7 @@ footer {padding:40px var(--content-pad);background:#0b241e;}
   .fact-strip>div{padding:0 10px}
   .question-grid{gap:28px}
   .result-panel{padding:26px 0}
-  .presenting .hero.current .hero-bottom {bottom:85px}
+  
 }
 @media(prefers-reduced-motion:reduce) {
   .scroll-cue span:after {animation:none}

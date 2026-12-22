@@ -55,7 +55,7 @@ function classRender(i){let r=classData[i];document.querySelectorAll('#classTabs
 document.querySelectorAll('#classTabs button').forEach(b=>b.onclick=()=>classRender(+b.dataset.index));classRender(0);
 const monthly=[{m:2,n:700,r2:-.145,rmse:39.11,mae:32.42},{m:3,n:662,r2:-.156,rmse:39.83,mae:30.70},{m:4,n:632,r2:-.042,rmse:38.21,mae:30.39},{m:5,n:631,r2:-.166,rmse:40.41,mae:31.55},{m:6,n:629,r2:.360,rmse:29.99,mae:23.60},{m:7,n:628,r2:.439,rmse:28.09,mae:22.15},{m:8,n:628,r2:.738,rmse:19.19,mae:15.02},{m:9,n:621,r2:.762,rmse:18.37,mae:14.19},{m:10,n:620,r2:.784,rmse:17.51,mae:13.78}];
 let metric='r2',selectedM=8;function monthRender(){document.querySelectorAll('#metricTabs button').forEach(b=>b.classList.toggle('active',b.dataset.metric===metric));const min=metric==='r2'?-.25:0,max=metric==='r2'?1:45,span=max-min,zero=(0-min)/span*100;
- $('monthChart').innerHTML=monthly.map((x,i)=>{let val=x[metric],p=(val-min)/span*100,bottom=Math.min(zero,p),height=Math.abs(p-zero);return '<button class="month-col '+(i===selectedM?'active':'')+'" data-month="'+i+'" aria-pressed="'+(i===selectedM)+'"><div class="month-plot"><i class="zero" style="bottom:'+zero+'%"></i><i class="stackbar '+(val<0?'neg':'')+'" style="bottom:'+bottom+'%;height:'+height+'%"></i></div><strong>'+val.toFixed(metric==='r2'?3:2)+'</strong><span>'+x.m+' 月</span></button>'}).join('');document.querySelectorAll('#monthChart button').forEach(b=>b.onclick=()=>{selectedM=+b.dataset.month;monthRender()});let x=monthly[selectedM];$('monthDetail').innerHTML='<strong>'+x.m+' 月底：'+x.n+' 郡</strong>　｜　預測 R² '+x.r2.toFixed(3)+'　｜　RMSE '+fmt(x.rmse)+' bu/ac　｜　MAE '+fmt(x.mae)+' bu/ac<br><small>各期有效郡不同。使用最終 CDL 的獨立回溯驗證，非嚴格歷史發布時點模擬。</small>'}
+ $('monthChart').innerHTML=monthly.map((x,i)=>{let val=x[metric],p=(val-min)/span*100,bottom=Math.min(zero,p),height=Math.abs(p-zero);return '<button class="month-col '+(i===selectedM?'active':'')+'" data-month="'+i+'" aria-pressed="'+(i===selectedM)+'"><div class="month-plot"><i class="zero" style="bottom:'+zero+'%"></i><i class="stackbar '+(val<0?'neg':'')+'" style="bottom:'+bottom+'%;height:'+height+'%"></i></div><strong>'+val.toFixed(metric==='r2'?3:2)+'</strong><span>'+x.m+' 月</span></button>'}).join('');document.querySelectorAll('#monthChart button').forEach(b=>b.onclick=()=>{selectedM=+b.dataset.month;monthRender()});}
 document.querySelectorAll('#metricTabs button').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;monthRender()});monthRender();
 const countyPeriods=[{"date":"2023-06-30","nass":195.3,"reduction":13.31,"reductionPct":24.15,"rows":[{"mask":"2022 CDL","yieldValue":140.2,"error":-55.1},{"mask":"2023 Transformer","yieldValue":153.51,"error":-41.79}]},{"date":"2023-07-31","nass":195.3,"reduction":43.91,"reductionPct":43.05,"rows":[{"mask":"2022 CDL","yieldValue":93.31,"error":-101.99},{"mask":"2023 Transformer","yieldValue":137.21,"error":-58.09}]},{"date":"2023-08-31","nass":195.3,"reduction":37.64,"reductionPct":72.2,"rows":[{"mask":"2022 CDL","yieldValue":143.17,"error":-52.13},{"mask":"2023 Transformer","yieldValue":180.81,"error":-14.49}]}];
 const countyBounds=[121,777,1432];
@@ -77,12 +77,16 @@ function countyRender(i){
 $('wipeSlider').oninput=e=>{const x=+e.target.value;$('wipeTop').style.clipPath='inset(0 0 0 '+x+'%)';$('wipeLine').style.left=x+'%'};
 document.querySelectorAll('#countyTabs button').forEach(b=>b.onclick=()=>countyRender(+b.dataset.index));countyRender(2);
 
-// Chapter navigation and presentation mode
-const chapters=[...document.querySelectorAll('.chapter')], names=['開場','Transformer','Cubist','研究成果'];let present=false,activeChapter=0;
-const io=new IntersectionObserver(entries=>{if(present)return; entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;activeChapter=chapters.indexOf(e.target);document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id))}})},{rootMargin:'-20% 0px -55% 0px'});chapters.forEach(c=>io.observe(c));
-function setChapter(n){activeChapter=Math.max(0,Math.min(chapters.length-1,n));chapters.forEach((c,i)=>c.classList.toggle('current',i===activeChapter));$('presentName').textContent=names[activeChapter]+'　'+(activeChapter+1)+' / '+chapters.length;$('presentPrev').disabled=activeChapter===0;$('presentNext').disabled=activeChapter===chapters.length-1;window.scrollTo({top:0,behavior:'instant'});}
-function togglePresent(){present=!present;document.documentElement.classList.toggle('presenting',present);$('mode').textContent=present?'退出發表模式':'發表模式';$('mode').setAttribute('aria-pressed',String(present));$('presentControls').hidden=!present;if(present)setChapter(activeChapter);else{chapters.forEach(c=>c.classList.remove('current'));chapters[activeChapter].scrollIntoView({behavior:'instant'});}}
-$('mode').onclick=togglePresent;$('presentPrev').onclick=()=>setChapter(activeChapter-1);$('presentNext').onclick=()=>setChapter(activeChapter+1);document.addEventListener('keydown',e=>{if(!present||['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;if(e.key==='Escape')togglePresent();if(e.key==='ArrowRight'){e.preventDefault();setChapter(activeChapter+1)}if(e.key==='ArrowLeft'){e.preventDefault();setChapter(activeChapter-1)}});
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(!present)return;let n=chapters.findIndex(c=>'#'+c.id===a.getAttribute('href'));if(n>=0){e.preventDefault();setChapter(n)}}));
+// Highlight the visible chapter in the navigation.
+const chapterLinks = document.querySelectorAll('header nav a');
+const chapterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    chapterLinks.forEach(link => {
+      link.classList.toggle('active', link.hash === '#' + entry.target.id);
+    });
+  });
+}, {rootMargin: '-20% 0px -55% 0px'});
+document.querySelectorAll('.chapter').forEach(chapter => chapterObserver.observe(chapter));
 
 })();
