@@ -50,18 +50,18 @@ function bindAttention(){let e=$('attentionContent');e.querySelectorAll('button[
 function bindFeatures(){$('doySelect').onchange=e=>{featureDoy=+e.target.value;$('featureContent').innerHTML=featureMarkup();bindFeatures()}}
 makeLab('tr',trSteps,trRender);makeLab('cu',cuSteps,cuRender);
 
-const classData=[['6 月底 Transformer',72.61,81.30,96.97,.884,12174.75,1966.77,19.27],['7 月底 Transformer',80.74,91.81,96.70,.942,10751.94,543.96,5.33],['8 月底 Transformer',82.35,91.32,96.93,.940,10835.01,627.03,6.14],['8 月 ICDL（10 m）',90.54,90.47,87.34,.889,9855,-352.98,-3.46]];
+const classData=[['6 月底 Transformer',72.61,81.30,96.97,.884,12174.75,1966.77,19.27],['7 月底 Transformer',80.74,91.81,96.70,.942,10751.94,543.96,5.33],['8 月底 Transformer',82.35,91.32,96.93,.940,10835.01,627.03,6.14],['7 月 ICDL',65.93,79.61,91.63,.852,11748.96,1540.98,15.10]];
 $('classMaps').innerHTML = classData.map(([name], index) => {
-  const asset = index === 3 ? 'error-august-icdl.png' : 'error-'+index+'.webp';
+  const asset = 'error-'+index+'.webp';
   return '<figure><figcaption>'+name+'</figcaption><img src="assets/'+asset+
     '" alt="'+name+' 玉米分類誤差空間分布" loading="lazy"></figure>';
 }).join('');
-const areaLabels = ['6 月底', '7 月底', '8 月底', '8 月 ICDL'];
+const areaLabels = ['6 月底', '7 月底', '8 月底', '7 月 ICDL'];
 const areaColors = ['#237674', '#267fa5', '#6353a9', '#cb7549'];
-const zeroPosition = 100*400/2500;
+const zeroPosition = 0;
 const signedArea = value => (value < 0 ? '−' : '+')+fmt(Math.abs(value));
 $('classMetrics').innerHTML = classData.map((record, index) => {
-  const length = 100*record[6]/2500;
+  const length = 100*record[6]/2100;
   return '<div class="class-area-row"><span>'+areaLabels[index]+'</span>'+
     '<div class="countybar class-area-bar" style="--area-zero:'+zeroPosition+'%"><i style="background:'+areaColors[index]+
     ';margin-left:'+(zeroPosition+Math.min(0,length))+'%;width:'+Math.abs(length)+'%'+
