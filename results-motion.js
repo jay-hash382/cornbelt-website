@@ -97,11 +97,20 @@
   const valueObserver = new IntersectionObserver(entries => watch(entries, .14, enterValue, leaveValue),
     {threshold:[0,.14],rootMargin:'0px 0px -1% 0px'});
 
+  const yieldChart = document.getElementById('countyYieldChart');
+  if (yieldChart) {
+    const chartObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        yieldChart.classList.add('county-chart-playing');
+        chartObserver.disconnect();
+      }
+    }, {threshold: .25});
+    chartObserver.observe(yieldChart);
+  }
+
   const selectors = {
-    classMetrics:'.metric-card strong',
+    classMetrics:'.countybar i, .class-area-row strong',
     monthChart:'.stackbar, .month-col strong',
-    countyBars:'.countybar i, .county-bar-label span',
-    countyImprovement:'strong, b'
   };
   for (const [id, selector] of Object.entries(selectors)) {
     const container=document.getElementById(id);

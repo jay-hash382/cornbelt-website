@@ -50,31 +50,28 @@ function bindAttention(){let e=$('attentionContent');e.querySelectorAll('button[
 function bindFeatures(){$('doySelect').onchange=e=>{featureDoy=+e.target.value;$('featureContent').innerHTML=featureMarkup();bindFeatures()}}
 makeLab('tr',trSteps,trRender);makeLab('cu',cuSteps,cuRender);
 
-const classData=[['6 月底 Transformer',72.61,81.30,96.97,.884,12174.75,1966.77,19.27],['7 月底 Transformer',80.74,91.81,96.70,.942,10751.94,543.96,5.33],['8 月底 Transformer',82.35,91.32,96.93,.940,10835.01,627.03,6.14],['7 月 ICDL',65.93,79.61,91.63,.852,11748.96,1540.98,15.10]];
-function classRender(i){let r=classData[i];document.querySelectorAll('#classTabs button').forEach((b,j)=>b.classList.toggle('active',i===j));$('classMap').src='assets/error-'+i+'.webp';$('classMap').alt=r[0]+' 玉米誤差空間分布';$('classMetrics').innerHTML=[['整體準確率',r[1].toFixed(2)+'%'],['玉米 F1-score',r[4].toFixed(3)],['Precision',r[2].toFixed(2)+'%'],['Recall',r[3].toFixed(2)+'%'],['預測玉米面積',fmt(r[5])+' ha'],['參考 CDL 玉米面積','10,207.98 ha']].map(x=>'<div class="metric-card"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('')+'<div class="metric-card wide"><span>相對 CDL 面積誤差（高估）</span><strong style="color:#b96843">+'+fmt(r[6])+' ha（+'+fmt(r[7])+'%）</strong></div>'}
-document.querySelectorAll('#classTabs button').forEach(b=>b.onclick=()=>classRender(+b.dataset.index));classRender(0);
+const classData=[['6 月底 Transformer',72.61,81.30,96.97,.884,12174.75,1966.77,19.27],['7 月底 Transformer',80.74,91.81,96.70,.942,10751.94,543.96,5.33],['8 月底 Transformer',82.35,91.32,96.93,.940,10835.01,627.03,6.14],['8 月 ICDL（10 m）',90.54,90.47,87.34,.889,9855,-352.98,-3.46]];
+$('classMaps').innerHTML = classData.map(([name], index) => {
+  const asset = index === 3 ? 'error-august-icdl.png' : 'error-'+index+'.webp';
+  return '<figure><figcaption>'+name+'</figcaption><img src="assets/'+asset+
+    '" alt="'+name+' 玉米分類誤差空間分布" loading="lazy"></figure>';
+}).join('');
+const areaLabels = ['6 月底', '7 月底', '8 月底', '8 月 ICDL'];
+const areaColors = ['#237674', '#267fa5', '#6353a9', '#cb7549'];
+const zeroPosition = 100*400/2500;
+const signedArea = value => (value < 0 ? '−' : '+')+fmt(Math.abs(value));
+$('classMetrics').innerHTML = classData.map((record, index) => {
+  const length = 100*record[6]/2500;
+  return '<div class="class-area-row"><span>'+areaLabels[index]+'</span>'+
+    '<div class="countybar class-area-bar" style="--area-zero:'+zeroPosition+'%"><i style="background:'+areaColors[index]+
+    ';margin-left:'+(zeroPosition+Math.min(0,length))+'%;width:'+Math.abs(length)+'%'+
+    (length<0?';transform-origin:right':'')+'"></i></div>'+
+    '<strong>'+signedArea(record[6])+' ha（'+signedArea(record[7])+'%）</strong></div>';
+}).join('');
 const monthly=[{m:2,n:700,r2:-.145,rmse:39.11,mae:32.42},{m:3,n:662,r2:-.156,rmse:39.83,mae:30.70},{m:4,n:632,r2:-.042,rmse:38.21,mae:30.39},{m:5,n:631,r2:-.166,rmse:40.41,mae:31.55},{m:6,n:629,r2:.360,rmse:29.99,mae:23.60},{m:7,n:628,r2:.439,rmse:28.09,mae:22.15},{m:8,n:628,r2:.738,rmse:19.19,mae:15.02},{m:9,n:621,r2:.762,rmse:18.37,mae:14.19},{m:10,n:620,r2:.784,rmse:17.51,mae:13.78}];
 let metric='r2',selectedM=8;function monthRender(){document.querySelectorAll('#metricTabs button').forEach(b=>b.classList.toggle('active',b.dataset.metric===metric));const min=metric==='r2'?-.25:0,max=metric==='r2'?1:45,span=max-min,zero=(0-min)/span*100;
  $('monthChart').innerHTML=monthly.map((x,i)=>{let val=x[metric],p=(val-min)/span*100,bottom=Math.min(zero,p),height=Math.abs(p-zero);return '<button class="month-col '+(i===selectedM?'active':'')+'" data-month="'+i+'" aria-pressed="'+(i===selectedM)+'"><div class="month-plot"><i class="zero" style="bottom:'+zero+'%"></i><i class="stackbar '+(val<0?'neg':'')+'" style="bottom:'+bottom+'%;height:'+height+'%"></i></div><strong>'+val.toFixed(metric==='r2'?3:2)+'</strong><span>'+x.m+' 月</span></button>'}).join('');document.querySelectorAll('#monthChart button').forEach(b=>b.onclick=()=>{selectedM=+b.dataset.month;monthRender()});}
 document.querySelectorAll('#metricTabs button').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;monthRender()});monthRender();
-const countyPeriods=[{"date":"2023-06-30","nass":195.3,"reduction":13.31,"reductionPct":24.15,"rows":[{"mask":"2022 CDL","yieldValue":140.2,"error":-55.1},{"mask":"2023 Transformer","yieldValue":153.51,"error":-41.79}]},{"date":"2023-07-31","nass":195.3,"reduction":43.91,"reductionPct":43.05,"rows":[{"mask":"2022 CDL","yieldValue":93.31,"error":-101.99},{"mask":"2023 Transformer","yieldValue":137.21,"error":-58.09}]},{"date":"2023-08-31","nass":195.3,"reduction":37.64,"reductionPct":72.2,"rows":[{"mask":"2022 CDL","yieldValue":143.17,"error":-52.13},{"mask":"2023 Transformer","yieldValue":180.81,"error":-14.49}]}];
-const countyBounds=[121,777,1432];
-let countyPeriod=2;
-const signed=(v,n=2)=>(v<0?'−':v>0?'+':'')+fmt(Math.abs(v),n);
-function countyRender(i){
- countyPeriod=i;
- const data=countyPeriods[i], [cdl,tr]=data.rows, delta=tr.yieldValue-cdl.yieldValue, month=Number(data.date.slice(5,7));
- document.querySelectorAll('#countyTabs button').forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j?'true':'false')});
- // Crop the supplied six-panel map by CSS; preserve original pixels and plot extent.
- const panelWidth=576,panelHeight=561;
- [$('wipeBase'),$('wipeTop')].forEach((layer,j)=>{const img=layer.querySelector('img');img.style.width=(2048/panelWidth*100)+'%';img.style.left=-(countyBounds[i]/panelWidth*100)+'%';img.style.top=-((j?719:90)/panelHeight*100)+'%';});
- $('wipeTop').setAttribute('aria-label','2023 年 '+month+' 月底 Transformer 玉米遮罩');
- $('countyBars').innerHTML=data.rows.map((r,j)=>'<div class="county-bar-label"><b>'+r.mask+' 遮罩</b><span>'+fmt(r.yieldValue)+' bu/ac</span></div><div class="countybar '+(j?'teal':'')+'"><i style="width:'+(r.yieldValue/200*100)+'%"></i><b title="USDA '+fmt(data.nass)+'"></b></div><div class="county-bar-error">誤差 '+signed(r.error)+' bu/ac（'+signed(r.error/data.nass*100)+'%）</div>').join('');
- $('countyImprovement').innerHTML='<span>Transformer 絕對誤差減少</span><strong>'+fmt(data.reductionPct)+'%</strong><b>'+fmt(data.reduction)+' bu/ac</b>';
-}
-$('wipeSlider').oninput=e=>{const x=+e.target.value;$('wipeTop').style.clipPath='inset(0 0 0 '+x+'%)';$('wipeLine').style.left=x+'%'};
-document.querySelectorAll('#countyTabs button').forEach(b=>b.onclick=()=>countyRender(+b.dataset.index));countyRender(2);
-
 // Highlight the visible chapter in the navigation.
 const chapterLinks = document.querySelectorAll('header nav a');
 const chapterObserver = new IntersectionObserver(entries => {

@@ -14,9 +14,25 @@
     <div class="kicker">REMOTE SENSING <span></span> CORN BELT</div>
     <h1>「玉」測產量？</h1>
     <p class="hero-subtitle">以美國玉米帶為例</p>
-    <div class="hero-actions"><a class="primary" href="#transformer">探索研究</a><a class="secondary" href="#results">研究成果</a></div>
+    <div class="hero-actions"><a class="primary" href="#motivation">探索研究</a><a class="secondary" href="#results">研究成果</a></div>
   </div>
-  <div class="hero-bottom"><a class="scroll-cue" href="#transformer"><span aria-hidden="true"></span>向下探索</a></div>
+  <div class="hero-bottom"><a class="scroll-cue" href="#motivation"><span aria-hidden="true"></span>向下探索</a></div>
+</section>
+<section class="chapter light" id="motivation">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">研究動機與問題意識</p><h2>我們想解決什麼問題？</h2></div></div>
+    <div class="motivation-grid">
+      <article><h3>01｜如何在收穫之前掌握玉米產量資訊？</h3>
+      <p>美國是全球重要的玉米生產國，玉米產量變化牽動全球糧食供應、農產品價格與市場決策。然而，官方作物面積與產量資料受到調查、統計及發布時間的限制，難以即時反映農業生產狀況。</p>
+      <p>衛星遙測具有大範圍、週期性觀測的特性，能夠在作物生長期間持續掌握地表變化。因此，本研究希望利用衛星影像，提高玉米生產資訊的即時性。</p></article>
+      <article><h3>02｜如何克服當年度作物分布資料尚未發布的限制？</h3>
+      <p>既有單產預測方法可利用 CDL 篩選玉米田，以取得玉米生長的遙測資訊。然而，當年度最終 CDL 在生長季中尚未發布，若直接使用前一年度的 CDL，可能因作物輪作而擷取到錯誤的農田資訊，進而影響單產預測結果。</p>
+      <p>因此，如何在生長季中辨識當年度玉米田，是實現季中產量預測的重要課題。</p></article>
+      <article><h3>03｜能否整合玉米田辨識與單產預測？</h3>
+      <p>既有研究多著重於作物分類或單產預測。本研究嘗試整合兩者，利用 Transformer 辨識當年度玉米種植範圍，再透過 Cubist 預測玉米單位產量，建立不依賴當年度最終 CDL 的季中預測方法，並探討未來擴展至大範圍總產量估計的可行性。</p></article>
+    </div>
+    <p class="motivation-question"><strong>在收穫之前，我們能否知道玉米種在哪裡、種了多少，以及能收成多少？</strong></p>
+  </div>
 </section>
 <section class="chapter dark" id="transformer"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Transformer · 作物分類</p><h2>如何辨識哪裡是玉米田？</h2></div></div>
 <div class="lab"><div class="lab-top"><div id="trTabs" class="steps" role="group" aria-label="Transformer 教學步驟"></div><div class="progress-track"><div id="trProgress"></div></div></div>
@@ -31,42 +47,66 @@
   <div class="research-visual result-reveal">
     <img src="assets/hero-film-poster.webp" alt="" loading="lazy">
     <div class="research-visual-content">
-      <h3>看見作物<br>預測收穫</h3>
+      <h3>看見作物，<br>預測收穫</h3>
       <a href="#classification-detail" class="research-visual-link">詳細成果</a>
     </div>
   </div>
-  <a class="research-stat stat-classification result-reveal" href="#classification-detail" data-select="#classTabs button[data-index='2']" aria-label="2023 年 8 月，整體分類準確率 82.35%，查看分類結果">
+  <a class="research-stat stat-classification result-reveal" href="#classification-detail" aria-label="8 月底玉米分類面積高估 6.14%，查看分類結果">
     <div class="stat-context">玉米田分類<span>8 月底</span></div>
-    <div class="stat-number"><span data-count>82.35</span><small>%</small></div>
-    <h4>整體分類準確率</h4><p>T14TQR 局部研究區</p>
-    <span class="stat-detail">查看分類結果</span>
-  </a>
-  <a class="research-stat stat-f1 result-reveal" href="#classification-detail" data-select="#classTabs button[data-index='1']" aria-label="2023 年 7 月，玉米 F1-score 0.942，查看分類結果">
-    <div class="stat-context">玉米田分類<span>7 月底</span></div>
-    <div class="stat-number"><span data-count>0.942</span></div>
-    <h4>玉米 F1-score</h4><p>三期分類中最高</p>
+    <div class="stat-number"><span data-count>+6.14</span><small>%</small></div>
+    <h4>玉米面積誤差</h4>
     <span class="stat-detail">查看分類結果</span>
   </a>
   <a class="research-stat stat-yield result-reveal" href="#yield-detail" data-select="#metricTabs button[data-metric='r2']" data-month-select="8" aria-label="2023 年十州獨立回溯驗證，10 月底預測 R² 0.784，查看單產結果">
-    <div class="stat-context">單產預測<span>10 月底</span></div>
-    <div class="stat-number"><span data-count>0.784</span></div>
-    <h4>預測 R²</h4><p>十州 · 620 個有效郡</p>
+    <div class="stat-context">單產預測<span>8 月底</span></div>
+    <div class="stat-number"><span data-count>0.738</span></div>
+    <h4>預測 R²</h4>
     <span class="stat-detail">查看單產結果</span>
   </a>
-  <a class="research-stat stat-integration result-reveal" href="#integration-detail" data-select="#countyTabs button[data-index='2']" aria-label="Stevens County 2023 年 8 月，單產絕對誤差減少 72.20%，查看模型整合結果">
+  <a class="research-stat stat-integration result-reveal" href="#integration-detail" aria-label="8 月底 Transformer 與 Cubist 預測單產低於 USDA NASS 14.49 蒲式耳每英畝">
     <div class="stat-context">模型整合<span>8 月底</span></div>
-    <div class="stat-number"><span data-count>72.20</span><small>%</small></div>
-    <h4>單產絕對誤差減少</h4><p>Stevens County · 相較 2022 CDL 遮罩</p>
+    <div class="stat-number"><span data-count>−14.49</span><small> bu/ac</small></div>
+    <h4>單產差距</h4>
+    <span class="stat-detail">查看整合結果</span>
+  </a>
+  <a class="research-stat stat-f1 result-reveal" href="#integration-detail" aria-label="8 月底 2022 CDL 遮罩預測單產低於 USDA NASS 52.13 蒲式耳每英畝">
+    <div class="stat-context">2022 CDL <span>8 月底</span></div>
+    <div class="stat-number"><span data-count>−52.13</span><small> bu/ac</small></div>
+    <h4>單產差距</h4>
     <span class="stat-detail">查看整合結果</span>
   </a>
 </div>
-<div class="result-panel" id="classification-detail"><div class="panel-heading"><div><h3>玉米田分類</h3></div><div class="seg" id="classTabs"><button data-index="0" class="active">6 月</button><button data-index="1">7 月</button><button data-index="2">8 月</button><button data-index="3">7 月 ICDL</button></div></div><div class="class-layout"><div><img class="result-map" id="classMap" src="assets/error-0.webp" alt="2023 年 6 月玉米分類誤差空間分布"><div class="maplegend"><span><i style="background:#208261"></i>正確玉米</span><span><i style="background:#ca5338"></i>誤判</span><span><i style="background:#7461b4"></i>漏判</span><span><i style="background:#d7e0dd"></i>正確非玉米</span></div></div><div id="classMetrics" class="class-metrics"></div></div></div>
+<div class="result-panel" id="classification-detail">
+  <div class="panel-heading"><div><h3>玉米田分類</h3></div></div>
+  <div id="classMaps" class="class-map-grid"></div>
+  <div class="maplegend"><span><i style="background:#208261"></i>正確</span><span><i style="background:#ca5338"></i>誤判</span><span><i style="background:#7461b4"></i>漏判</span><span><i style="background:#d7e0dd"></i>不是玉米</span><span><i style="background:#fff"></i>無資料</span></div>
+  <div class="class-area-chart"><h4>玉米面積誤差</h4><p>預測面積減去 CDL 面積（公頃）</p><div id="classMetrics"></div></div>
+</div>
 <div class="result-panel" id="yield-detail"><div class="panel-heading"><div><h3>Johnson（2014）方法重現</h3><p>2017–2022 年訓練 · 2023 年驗證</p></div><div class="seg" id="metricTabs"><button data-metric="r2" class="active">預測 R²</button><button data-metric="rmse">RMSE</button><button data-metric="mae">MAE</button></div></div><div id="monthChart" class="month-chart"></div></div>
 <div class="result-panel" id="integration-detail"><div class="panel-heading"><div><h3>模型整合</h3></div></div>
-<div id="countyTabs" class="choice-row" role="group" aria-label="Stevens County 預測截止日"><button data-index="0" aria-pressed="false">6 月 30 日</button><button data-index="1" aria-pressed="false">7 月 31 日</button><button data-index="2" aria-pressed="true">8 月 31 日</button></div>
-<div class="county-layout"><div><div id="wipe" class="wipe county-sprite"><div id="wipeBase" class="county-sprite-layer" role="img" aria-label="2022 年最終 CDL 玉米遮罩，三期固定"><img src="assets/county-masks-2022cdl.webp" alt=""></div><div id="wipeTop" class="county-sprite-layer" role="img" aria-label="2023 年 8 月底 Transformer 玉米遮罩"><img src="assets/county-masks-2022cdl.webp" alt=""></div><div id="wipeLine"></div><span class="leftlabel">2022 CDL</span><span class="rightlabel">Transformer</span></div><label class="range-label">2022 CDL / 2023 Transformer 比較 <input id="wipeSlider" type="range" min="0" max="100" value="50" aria-label="調整兩張玉米遮罩的比較比例"></label><div class="maplegend"><span><i style="background:#227d55"></i>玉米</span><span><i style="background:#e0e4d9"></i>其他土地</span></div></div>
-<div id="countyResult"><div class="county-actual"><span>USDA NASS 實際單產</span><strong>195.30 <small>bu/ac</small></strong></div><div id="countyBars"></div><div id="countyImprovement" class="county-improvement" aria-live="polite"></div></div></div>
-<div class="county-trend"><div><h4>季中預測單產</h4><p>使用 Transformer 模型的預測結果更接近 NASS 發布的年度單產。</p></div><img src="assets/county-yield-2022cdl.webp" alt="Stevens County 2023 年 6、7、8 月底的預測單產折線圖；2022 CDL 為 140.20、93.31、143.17，Transformer 為 153.51、137.21、180.81，USDA NASS 實測為 195.30 bu/ac。" loading="lazy"></div>
+<div class="county-trend"><div><h4>季中預測單產</h4><p>使用 Transformer 模型的預測結果更接近 NASS 發布的年度單產。</p></div><svg class="county-yield-chart" id="countyYieldChart" viewBox="0 0 650 315" role="img" aria-labelledby="countyYieldTitle countyYieldDescription">
+<title id="countyYieldTitle">Stevens County 2023 年季中預測單產</title>
+<desc id="countyYieldDescription">6 至 8 月，2022 CDL 為 140.20、93.31、143.17，Transformer 為 153.51、137.21、180.81，USDA NASS 為 195.30 bu/ac。</desc>
+<text x="52" y="24">單產（bu/ac）</text>
+<line class="county-chart-grid" x1="52" x2="608" y1="242.0" y2="242.0"/><text x="42" y="246.0" text-anchor="end">80</text>
+<line class="county-chart-grid" x1="52" x2="608" y1="176.0" y2="176.0"/><text x="42" y="180.0" text-anchor="end">120</text>
+<line class="county-chart-grid" x1="52" x2="608" y1="110.0" y2="110.0"/><text x="42" y="114.0" text-anchor="end">160</text>
+<line class="county-chart-grid" x1="52" x2="608" y1="44.0" y2="44.0"/><text x="42" y="48.0" text-anchor="end">200</text>
+<line class="county-chart-nass" x1="52" x2="608" y1="51.754999999999995" y2="51.754999999999995"/><text x="600" y="44.754999999999995" text-anchor="end">USDA NASS 195.30</text>
+<text x="100" y="267" text-anchor="middle">6 月底</text>
+<text x="330" y="267" text-anchor="middle">7 月底</text>
+<text x="560" y="267" text-anchor="middle">8 月底</text>
+<g style="color:#315f86"><polyline class="county-chart-line" pathLength="1" points="100,142.67 330,220.04 560,137.77"/>
+<g class="county-chart-point"><circle cx="100" cy="142.67" r="4.5"/><text x="100" y="161.67" text-anchor="middle">140.20</text></g>
+<g class="county-chart-point"><circle cx="330" cy="220.04" r="4.5"/><text x="330" y="239.04" text-anchor="middle">93.31</text></g>
+<g class="county-chart-point"><circle cx="560" cy="137.77" r="4.5"/><text x="560" y="156.77" text-anchor="middle">143.17</text></g>
+<line x1="174" x2="194" y1="291" y2="291" stroke="currentColor" stroke-width="3"/><text x="202" y="295">2022 CDL</text></g>
+<g style="color:#237448"><polyline class="county-chart-line" pathLength="1" points="100,120.71 330,147.60 560,75.66"/>
+<g class="county-chart-point"><circle cx="100" cy="120.71" r="4.5"/><text x="100" y="111.71" text-anchor="middle">153.51</text></g>
+<g class="county-chart-point"><circle cx="330" cy="147.60" r="4.5"/><text x="330" y="138.60" text-anchor="middle">137.21</text></g>
+<g class="county-chart-point"><circle cx="560" cy="75.66" r="4.5"/><text x="560" y="66.66" text-anchor="middle">180.81</text></g>
+<line x1="346" x2="366" y1="291" y2="291" stroke="currentColor" stroke-width="3"/><text x="374" y="295">Transformer</text></g>
+</svg></div>
 </div>
 </div></section>
 </main><footer><div><strong>「玉」測產量？｜以美國玉米帶為例</strong><p>Zhang et al.（2025） · Johnson（2014） · NASA HLS/MODIS · USDA NASS/CDL</p></div><div><a href="https://doi.org/10.1016/j.rse.2025.114950" target="_blank" rel="noopener">Zhang（2025）</a> · <a href="https://www.nass.usda.gov/Research_and_Science/Cropland/docs/JohnsonRSE14_Yield.pdf" target="_blank" rel="noopener">Johnson（2014）</a></div></footer>

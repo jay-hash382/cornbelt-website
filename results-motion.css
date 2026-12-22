@@ -95,3 +95,16 @@
 }
 /* Preserve the typography of the existing numeric metric while animating it. */
 #results .result-visual-number {display:inline!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;}
+
+.county-yield-chart {display:block;width:100%;max-width:760px;height:auto;color:var(--ink)}
+.county-yield-chart text {fill:currentColor;font-size:14px}
+.county-chart-grid {stroke:var(--line)}
+.county-chart-nass {stroke:#784435;stroke-width:1.5;stroke-dasharray:6 4}
+.county-chart-line {fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+.county-chart-point circle {fill:currentColor}
+@media (prefers-reduced-motion: no-preference) {
+  .county-chart-playing .county-chart-line {animation:county-line-draw 1.25s ease-out both}
+  .county-chart-playing .county-chart-point {animation:county-point-in .4s .9s ease-out both}
+}
+@keyframes county-line-draw {from {stroke-dasharray:1;stroke-dashoffset:1} to {stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes county-point-in {from {opacity:0} to {opacity:1}}
