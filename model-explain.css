@@ -69,3 +69,66 @@
   .model-grid.two,.model-grid.three {grid-template-columns:1fr}
   .model-card,.model-node {padding:12px}
 }
+.sequence-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.8vw,18px)}
+.sequence-tile {display:grid;gap:4px;place-items:center;text-align:center;padding:10px 3px;border-radius:9px;background:#def0e2;color:#174d36}
+.sequence-tile.is-noisy {background:#f5ded7;color:#933d30}
+.sequence-tile strong {font-size:clamp(16px,3.4vw,32px);line-height:1.1}
+.sequence-tile small,.sequence-memory-item small {font-size:clamp(10px,1.4vw,14px)}
+.sequence-method {margin-top:21px;padding-top:14px;border-top:1px solid #50715d}
+.sequence-memory-item {position:relative;text-align:center}
+.sequence-memory-item:not(:last-child)::after {content:"→";position:absolute;top:7px;left:100%;width:clamp(5px,1.8vw,18px);font-size:clamp(8px,1.6vw,16px)}
+.sequence-memory .sequence-tile {color:white}
+.sequence-memory .memory-0 {background:#28624d}
+.sequence-memory .memory-1 {background:#a34e39}
+.sequence-memory .memory-2 {background:#845b4e}
+.sequence-memory .memory-3 {background:#5d5d52}
+.sequence-attention {display:block;width:100%;height:clamp(45px,12vw,115px);margin-block:-2px;overflow:visible}
+.sequence-attention line {stroke:#8ec9a5;vector-effect:non-scaling-stroke}
+.sequence-attention .is-noisy {stroke:#e6a297}
+.sequence-output {padding:10px;text-align:center;border-radius:8px;font-weight:700}
+.sequence-output {width:max-content;max-width:100%;margin:auto;background:#c8e98c;color:#173d2c}
+@media(prefers-reduced-motion:no-preference) {
+  .model-playing .sequence-attention {animation:sequence-connect .85s ease-out both}
+}
+@keyframes sequence-connect {from {clip-path:inset(0 0 100% 0)} to {clip-path:inset(0)}}
+.model-embedding-intro > p:first-child {margin-top:0}
+.model-embedding-intro p,.model-classification p,.model-overfit p {
+  max-width:58em;line-height:1.75;text-wrap:pretty;overflow-wrap:anywhere
+}
+.model-classification {padding:0;list-style:none;counter-reset:classification-step}
+.model-classification > li {counter-increment:classification-step}
+.model-classification > li > h4 {display:flex;align-items:baseline;gap:.55em;margin-bottom:.5em}
+.model-classification > li > h4::before {
+  content:counter(classification-step);display:inline-grid;place-items:center;
+  flex:0 0 1.55em;height:1.55em;border-radius:50%;background:#c9e6ce;color:#173c30;font-size:.8em
+}
+.model-classification > li > h4 + p {margin-top:0}
+.model-overfit p + p {margin-top:12px}
+.model-classification li + li {margin-top:24px}
+.model-classification .model-node {margin-top:10px;overflow-wrap:anywhere}
+.model-classification table {margin-top:10px}
+.model-classification th,.model-classification td {white-space:normal}
+.model-probabilities {display:grid;gap:8px;margin:14px 0}
+.model-probability {display:grid;grid-template-columns:2.5em minmax(0,1fr) 4.5em;align-items:center;gap:8px}
+.model-probability strong {text-align:right;font-variant-numeric:tabular-nums}
+.model-probability-track {height:13px;border-radius:4px;background:#ffffff28;overflow:hidden}
+.model-probability-track i {display:block;height:100%;border-radius:inherit;transform-origin:left}
+@media(prefers-reduced-motion:no-preference) {
+  .model-probabilities.model-playing .model-probability-track i {animation:model-probability-grow .85s ease-out both}
+}
+@keyframes model-probability-grow {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+#transformer-model .model-step {background:#e3f2e6;color:#173c30;border-color:#a8c9b1}
+#transformer-model .model-classification .model-node {background:#f4faf5;color:#173c30;border-color:#a8c9b1}
+#transformer-model .model-probability-track {background:#c7ddcd}
+#transformer-model .sequence-method {border-top-color:#abc9b3}
+#transformer-model .sequence-tile:not(.is-noisy) {border:1px solid #a5c5ac}
+#transformer-model .sequence-attention line {stroke:#317652}
+#transformer-model .sequence-attention .is-noisy {stroke:#a34e39}
+.model-embedding {margin-top:12px;padding:12px;border:1px solid #a8c9b1;border-radius:12px;background:#f4faf5}
+.embedding-row {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.embedding-row small {display:block}
+.embedding-row:last-child {margin-top:10px;padding-top:10px;border-top:1px solid #a8c9b1}
+.embedding-symbol {text-align:center;margin:5px 0}
+.embedding-vector {display:flex;gap:4px;font-variant-numeric:tabular-nums}
+.embedding-vector span {padding:4px 6px;border-radius:4px;background:#e6efe8}
+.embedding-row:last-child .embedding-vector span {background:#cce7d2;font-weight:700}

@@ -2,54 +2,89 @@
   'use strict';
   const transformer = document.getElementById('transformer-model');
   const cubist = document.getElementById('cubist-model');
-  const observations = [
-    ['5/05', '早季', '0.1041', '0.1619', 1],
-    ['6/22', '生長期', '0.0711', '0.2197', 2],
-    ['8/09', '旺盛期', '0.0289', '0.4157', 3],
-  ];
   const step = (title, kind, content) =>
     `<article class="model-step"><div><small>${kind}</small><h3>${title}</h3></div>${content}</article>`;
   const node = text => `<div class="model-node model-enter">${text}</div>`;
   const arrow = '<div class="model-arrow model-enter" aria-hidden="true">↓</div>';
 
-  const fieldLabels = ['5 月', '6 月', '8 月'];
-  const y = value => 150 - value * 250;
-  const xs = [65, 220, 375];
-  const series = [
-    ['農田 A', '#a9dc79', [.16, .22, .42], -9],
-    ['農田 B', '#6fcbd9', [.35, .22, .27], 17],
+  const comparisonDates = [
+    ['3 月', '🌱', '萌芽', 25, '正常資訊'],
+    ['5 月', '☁️', '雲干擾', 0, '受到干擾'],
+    ['7 月', '🌽', '生長期', 50, '可能延續干擾'],
+    ['10 月', '🌾', '成熟期', 25, '最後記憶'],
   ];
-  const fieldChart = `<figure class="model-figure"><svg class="model-svg" viewBox="0 0 440 190" role="img" aria-label="農田 A 的近紅外反射率為 0.16、0.22、0.42，農田 B 為 0.35、0.22、0.27">
-    ${[.1,.2,.3,.4].map(v => `<line x1="45" x2="410" y1="${y(v)}" y2="${y(v)}"/><text x="38" y="${y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`).join('')}
-    ${fieldLabels.map((m,i) => `<text x="${xs[i]}" y="174" text-anchor="middle">${m}</text>`).join('')}
-    ${series.map(([name,color,values,offset]) => `<g style="color:${color}"><polyline class="model-draw" pathLength="1" points="${values.map((v,i)=>xs[i]+','+y(v)).join(' ')}"/>${values.map((v,i)=>`<g class="model-enter"><circle cx="${xs[i]}" cy="${y(v)}" r="4"/><text x="${xs[i]}" y="${y(v)+offset}" text-anchor="middle">${v.toFixed(2)}</text></g>`).join('')}</g>`).join('')}
-    </svg><figcaption>近紅外反射率（無因次） · <b class="model-field-a">農田 A</b> · <b class="model-field-b">農田 B</b></figcaption></figure>`;
-
-  transformer.innerHTML = [
-    step('衛星在三個日期看見什麼？','真實 Landsat 觀測 · 生長階段為示意',
-      `<div class="model-grid three">${observations.map(([date,stage,red,nir,size])=>`
-      <div class="model-card model-enter"><div class="model-sprout stage-${size}" aria-hidden="true"><i></i><i></i><i></i></div>
-      <h4>2023/${date} · ${stage}</h4><dl class="model-observation"><dt>紅光</dt><dd>${red}</dd><dt>近紅外</dt><dd>${nir}</dd></dl></div>`).join('')}</div>
-      <p>三筆資料來自同一個 30 m 像元，反射率無因次。在這個像元中，近紅外反射率上升而紅光下降。</p>`),
-    step('把一次觀測變成特徵向量','概念圖',
-      `<div class="model-grid two"><div class="model-flow">${node('紅光 0.0711 ＋ 近紅外 0.2197')}${node('2023/6/22 ＋ Landsat')}</div>
-      <div class="model-flow">${node('波段轉為模型特徵')}${arrow}${node('加入時間與感測器資訊 → 觀測特徵向量')}</div></div>
-      <p>向量是一組有固定順序的數字。模型藉此比較不同日期的觀測，也知道觀測何時取得、來自哪種感測器。</p>`),
-    step('決策樹與 Transformer 如何看待生長過程？','假設農田 · 示意流程',
-      fieldChart+`<p>兩塊田 6 月都是 <b>0.22</b>，從 5 月看到 8 月才會看出不同的生長曲線。</p>
-      <div class="model-choices" role="group" aria-label="選擇示意農田">
-        <button type="button" class="outline" data-field="A" aria-pressed="true">農田 A</button>
-        <button type="button" class="outline" data-field="B" aria-pressed="false">農田 B</button>
-      </div>
-      <div class="model-grid two"><div class="model-card model-flow"><h4>傳統決策樹</h4>${node('8 月近紅外是否大於 0.35？')}${arrow}
-        <div class="model-branches">${node('是 → A<br>再看 5–8 月是否持續上升')}${node('否 → B<br>再看 5–8 月是否下降')}</div>${arrow}${node('沿條件分支抵達作物類別')}</div>
-      <div class="model-card model-flow"><h4>Transformer</h4>${node('5 月 ↔ 6 月 ↔ 8 月')}${arrow}${node('自注意力學習各日期該參考哪些觀測')}${arrow}${node('更新各日期特徵 → 整合後分類')}</div></div>
-      <p class="model-field-result" aria-live="polite"></p>
-      <p>決策樹也能使用多日期資料，例如比較 5 月與 8 月的變化。決策樹學習條件分支，Transformer 學習日期之間如何互相參考。</p>`),
-    step('整合觀測後辨識作物','真實分類案例',
-      `<div class="model-flow">${node('各日期觀測特徵')}${arrow}${node('整合整段生長時序')}${arrow}${node('<strong>玉米田</strong>')}</div>
-      <p>研究的正式模型使用完整有效觀測。上方三筆真實反射率用來說明輸入的樣子。</p>`),
-  ].join('');
+  transformer.innerHTML = step('注意力機制','',
+    `<div class="sequence-grid">${comparisonDates.map(([month,icon,label],i)=>
+      `<div class="sequence-tile model-enter ${i===1?'is-noisy':''}"><b>${month}</b><span aria-hidden="true">${icon}</span><small>${label}</small></div>`).join('')}</div>
+    <div class="sequence-method"><h4>Transformer｜不同日期直接互相參考</h4>
+      <div class="sequence-grid">${comparisonDates.map(([month,,,weight],i)=>
+        `<div class="sequence-tile model-enter ${i===1?'is-noisy':''}"><span>${month}</span><strong>${weight}%</strong></div>`).join('')}</div>
+      <svg class="sequence-attention" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+        ${comparisonDates.map(([, , , weight], i) => weight
+          ? `<line x1="${50+i*100}" y1="0" x2="200" y2="100" stroke-width="${weight*.28}"/>` : '').join('')}
+      </svg>
+      <div class="sequence-output model-enter">注意力權重</div>
+      <p></p>
+    </div>
+    <div class="sequence-method"><h4>循環神經網路RNN｜依序傳遞記憶</h4>
+      <div class="sequence-grid sequence-memory">${comparisonDates.map((entry,i)=>
+        `<div class="sequence-memory-item model-enter"><div class="sequence-tile memory-${i}"><b>記憶 ${i+1}</b></div><small>${entry[4]}</small></div>`).join('')}</div>
+      <p>若雲霧資料未被排除，5 月的干擾可能會隨記憶傳到後面的時間點，影響模型判斷。</p>
+    </div>
+    <p></p>`);
+  
+  const embeddingRows = [
+    ['反射值', '', ['0.1','0.7','0.2']],
+    ['時間', '', ['0.2','0.1','0.2']],
+    ['感測器', '', ['0.1','0.0','0.1']],
+    ['7 月特徵向量', '', ['0.4','0.8','0.5']],
+  ];
+  transformer.insertAdjacentHTML('afterbegin', step('特徵向量','',
+    `<div class="model-embedding-intro">
+        <p>以 7 月為例，模型將三種資訊分別轉換成向量，再逐項相加。這串數字能讓模型看懂 7 月在整段生長過程中的樣子。</p>
+        <div class="model-embedding">${embeddingRows.map(([label,detail,values],i)=>`
+          ${i===1||i===2?'<div class="embedding-symbol" aria-label="加">＋</div>':''}
+          <div class="embedding-row model-enter"><div><strong>${label}</strong>${detail?`<small>${detail}</small>`:''}</div>
+          <div class="embedding-vector" aria-label="[${values.join(', ')}]">${values.map(v=>`<span>${v}</span>`).join('')}</div></div>`).join('')}</div>
+        <p></p>
+      </div>`));
+  const classificationExample = [
+    ['玉米', '[2, 2, 1]', 3.2, '#338d68'],
+    ['大豆', '[1, 0.5, 0.25]', 1.1, '#78a8c0'],
+    ['休耕', '[−1, −0.5, 0.5]', -.8, '#bd935c'],
+  ];
+  const scoreSum = classificationExample.reduce((sum, row) => sum + Math.exp(row[2]), 0);
+  const probability = score => (100 * Math.exp(score) / scoreSum).toFixed(2);
+  transformer.insertAdjacentHTML('beforeend', step('如何分類？','',
+    `<ol class="model-classification">
+      <li><h4>取得特徵向量</h4>
+        <p>自注意力層模型會為各有效日期分配權重，形成一個能代表不同月份在整段生長過程中的樣子的新特徵。</p>
+        <p></p>
+        <div class="table-scroll"><table><thead></thead><tbody>
+          <tr><th>3 月</th><td>[0.3, 0.6, 0.3]</td></tr>
+          <tr><th>5 月（雲）</th><td>排除</td></tr>
+          <tr><th>7 月</th><td>[0.9, 1.0, 0.3]</td></tr>
+          <tr><th>10 月</th><td>[0.6, 0.8, 0.6]</td></tr>
+        </tbody></table></div>
+        <div class="model-node model-enter">平均 3、7、10 月更新後的向量，得到農田特徵向量 x = [0.6, 0.8, 0.4]</div>
+      </li>
+      <li><h4>計算各作物的原始分數</h4>
+        <p>將農田特徵與各類別的權重逐項相乘再加總</p>
+        <div class="table-scroll"><table><thead><tr><th>類別</th><th>假設權重</th><th>原始分數</th></tr></thead><tbody>
+          ${classificationExample.map(([name,weights,score])=>`<tr><th>${name}</th><td>${weights}</td><td>${score.toFixed(1)}</td></tr>`).join('')}
+        </tbody></table></div>
+        <div class="model-node model-enter">玉米分數 = 2 × 0.6 + 2 × 0.8 + 1 × 0.4 = <strong>3.2</strong></div>
+      </li>
+      <li><h4>用 Softmax 函數將分數轉換為機率</h4>
+        <p>將分數轉換成介於 0 到 1 之間、總和為 1 的機率。</p>
+        <div class="model-node model-enter">玉米機率 = e<sup>3.2</sup> ÷ (e<sup>3.2</sup> + e<sup>1.1</sup> + e<sup>−0.8</sup>) ≈ <strong>${probability(3.2)}%</strong></div>
+        <div class="model-probabilities">${classificationExample.map(([name,,score,color])=>{
+          const pct = probability(score);
+          return `<div class="model-probability"><span>${name}</span><div class="model-probability-track" aria-hidden="true"><i style="width:${pct}%;background:${color}"></i></div><strong>${pct}%</strong></div>`;
+        }).join('')}</div>
+        <div class="sequence-output model-enter">分類結果 · 玉米田</div>
+      </li>
+    </ol>`));
 
   const loyoScores = [[2017,[-1.4218461548735961,-0.5719462229643804,-1.220983401239117,-0.988475692640765,0.026086384847122557,0.4559430960189247,0.6177414213719322,0.7158931343329814,0.6114416391975697]],[2018,[-0.1419409319850189,-0.2967276416405975,-0.31635162184057264,-0.4964236428856956,-0.043123332006199444,0.5041935028544597,0.670010055772519,0.7282464119904394,0.5579861327547012]],[2019,[-0.3303337827054049,-0.3978254509354773,-0.3850847226137144,-0.031635937498185385,-0.02102229232295305,0.20780441063731536,0.40251010447252444,0.556670001166646,0.5899734377264382]],[2020,[-0.07749227775047651,-0.3315258537999779,-0.47563016507012335,0.09167802090126709,0.1753328428091282,0.42119132911260704,0.6630824477409084,0.7087313108334783,0.6887925065033182]],[2021,[-0.03945355640031689,-0.3356932483770303,-0.25196476086379693,0.04907717590513805,0.35896835893088774,0.573761975435302,0.7304439698715173,0.7759068918520615,0.7779003059711483]],[2022,[0.01643781261920252,-0.042326819471193655,-0.12056730154263695,-0.03210390791403639,-0.0004190791868345922,0.5157450183123264,0.7095177965454261,0.7788013451964333,0.7915590161034345]]];
   const historic = [[58,112],[76,90],[88,132],[108,101],[133,79],[150,112],[168,80],[179,116],[196,72],[210,100]];
@@ -115,9 +150,10 @@
       <p>實際使用 5 個委員模型。</p>
       <div class="model-card model-overfit">
         <h4>這樣不會過擬合嗎？</h4>
-        <p>會，如果把委員會數量設得太大(例如超過20甚至到100)，確實會發生過擬合。因此需要使用交叉驗證。</p>
-        <p>我參考的研究 Johnson（2014）使用 10 折交叉驗證(全部資料隨機平分成 10 份)，不過我查到如果在資料同時具備時間（年份）與空間（多個郡縣）的時候，會出現嚴重的資料洩漏。ex：2020發生大乾旱影響相鄰的多個地區。若用隨機切分，模型在訓練時可能看過「A 郡 2020 年」的資料，進而輕易猜出「B 郡 2020 年」的數值，兩郡受到相似的天氣影響，驗證分數可能因此偏高。(模型能偷看答案的意思 )</p>
-        <p>因此我們改用LOYO 交叉驗證（Leave-One-Year-Out Cross-Validation )的方法，就能夠強迫模型面對未知年份，真實反映模型預測未來年度的能力。</strong>。2017–2022 年每次留一整年，用其餘五年訓練，檢查模型在未見年份的表現。</p>
+        <p>會，如果把委員會數量設得太大（例如超過 20 甚至到 100），確實會發生過擬合。因此需要使用交叉驗證。</p>
+        <p>我參考的研究 Johnson（2014）使用 10 折交叉驗證（全部資料隨機平分成 10 份），不過我查到如果在資料同時具備時間（年份）與空間（多個郡縣）的時候，會出現嚴重的資料洩漏。</p>
+        <p><strong>舉例來說</strong>，假設 2020 年發生大乾旱影響相鄰的多個地區。若用隨機切分，模型在訓練時可能看過「A 郡 2020 年」的資料，進而輕易猜出「B 郡 2020 年」的數值，兩郡受到相似的天氣影響，驗證分數可能因此偏高（就像模型偷看了答案）。</p>
+        <p>因此我們改用 LOYO 交叉驗證（Leave-One-Year-Out Cross-Validation）的方法，就能夠強迫模型面對未知年份，真實反映模型預測未來年度的能力。2017–2022 年每次留一整年，用其餘五年訓練，檢查模型在未見年份的表現。</p>
       </div>
       <details class="raw model-loyo">
         <summary>（LOYO）交叉驗證結果</summary>
@@ -135,16 +171,6 @@
   loyo.closest('details').addEventListener('toggle', event => {
     if (!event.currentTarget.open) loyo.classList.remove('loyo-playing');
   });
-  const fieldResult = transformer.querySelector('.model-field-result');
-  const fieldButtons = transformer.querySelectorAll('[data-field]');
-  function selectField(name) {
-    fieldButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.field === name)));
-    fieldResult.textContent = name === 'A'
-      ? '農田 A 的 8 月值是 0.42，決策樹走「是」的分支。Transformer 可整合 0.16 → 0.22 → 0.42 的上升時序。'
-      : '農田 B 的 8 月值是 0.27，決策樹走「否」的分支。Transformer 可整合 0.35 → 0.22 → 0.27 的先降後升時序。';
-  }
-  fieldButtons.forEach(button => button.addEventListener('click', () => selectField(button.dataset.field)));
-  selectField('A');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(({target,isIntersecting}) => target.classList.toggle('model-playing',isIntersecting));
   });
@@ -154,4 +180,5 @@
     });
     observer.observe(panel);
   });
+  observer.observe(transformer.querySelector('.model-probabilities'));
 })();
