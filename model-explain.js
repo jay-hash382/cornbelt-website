@@ -7,32 +7,6 @@
   const node = text => `<div class="model-node model-enter">${text}</div>`;
   const arrow = '<div class="model-arrow model-enter" aria-hidden="true">↓</div>';
 
-  const comparisonDates = [
-    ['3 月', '🌱', '萌芽', 25, '正常資訊'],
-    ['5 月', '☁️', '雲干擾', 0, '受到干擾'],
-    ['7 月', '🌽', '生長期', 50, '可能延續干擾'],
-    ['10 月', '🌾', '成熟期', 25, '最後記憶'],
-  ];
-  transformer.innerHTML = step('注意力機制','',
-    `<div class="sequence-grid">${comparisonDates.map(([month,icon,label],i)=>
-      `<div class="sequence-tile model-enter ${i===1?'is-noisy':''}"><b>${month}</b><span aria-hidden="true">${icon}</span><small>${label}</small></div>`).join('')}</div>
-    <div class="sequence-method"><h4>Transformer｜不同日期直接互相參考</h4>
-      <div class="sequence-grid">${comparisonDates.map(([month,,,weight],i)=>
-        `<div class="sequence-tile model-enter ${i===1?'is-noisy':''}"><span>${month}</span><strong>${weight}%</strong></div>`).join('')}</div>
-      <svg class="sequence-attention" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
-        ${comparisonDates.map(([, , , weight], i) => weight
-          ? `<line x1="${50+i*100}" y1="0" x2="200" y2="100" stroke-width="${weight*.28}"/>` : '').join('')}
-      </svg>
-      <div class="sequence-output model-enter">注意力權重</div>
-      <p></p>
-    </div>
-    <div class="sequence-method"><h4>循環神經網路RNN｜依序傳遞記憶</h4>
-      <div class="sequence-grid sequence-memory">${comparisonDates.map((entry,i)=>
-        `<div class="sequence-memory-item model-enter"><div class="sequence-tile memory-${i}"><b>記憶 ${i+1}</b></div><small>${entry[4]}</small></div>`).join('')}</div>
-      <p>若雲霧資料未被排除，5 月的干擾可能會隨記憶傳到後面的時間點，影響模型判斷。</p>
-    </div>
-    <p></p>`);
-  
   const embeddingRows = [
     ['反射值', '', ['0.1','0.7','0.2']],
     ['時間', '', ['0.2','0.1','0.2']],
