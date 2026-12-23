@@ -65,16 +65,25 @@
   function loyoChart() {
     const colors = ['#256399','#a0531d','#287751','#a63c48','#7350a0','#785749'];
     const x = i => 48 + 40*i;
-    const y = r => 25 + (0.8-r)*85;
+    const y = r => 20 + (1-r)*85;
     const months = Array.from({length:9},(_,i)=>i+2);
+    const october = loyoScores.map(([year,values],i) => ({
+      year, value:values[months.length-1], color:colors[i],
+    }));
+    const orderedOctober = [...october].sort((a,b)=>b.value-a.value);
     return `<div class="loyo-animated">
       <figure class="model-figure"><figcaption>各留出年度的預測 R²</figcaption>
-        <svg class="model-svg" viewBox="0 0 390 255" role="img" aria-label="2017 至 2022 年的逐年留出 R² 折線圖">
-          ${[-1.5,-1,-.5,0,.5].map(r=>`<line x1="48" x2="368" y1="${y(r)}" y2="${y(r)}"/><text x="40" y="${y(r)+4}" text-anchor="end">${r}</text>`).join('')}
-          ${months.map((m,i)=>`<text x="${x(i)}" y="242" text-anchor="middle">${m} 月</text>`).join('')}
+        <svg class="model-svg" viewBox="0 0 495 275" role="img" aria-label="2017 至 2022 年逐年留出 R² 折線圖，右側標示各年的 10 月底數值">
+          ${[-1.5,-1,-.5,0,.5,1].map(r=>`<line x1="48" x2="368" y1="${y(r)}" y2="${y(r)}"/><text x="40" y="${y(r)+4}" text-anchor="end">${r===1?'1.0':r}</text>`).join('')}
+          ${months.map((m,i)=>`<text x="${x(i)}" y="253" text-anchor="middle">${m} 月</text>`).join('')}
           ${loyoScores.map(([year,values],i)=>`<polyline class="model-draw" pathLength="1" style="color:${colors[i]}" points="${values.map((r,j)=>`${x(j)},${y(r)}`).join(' ')}"><title>${year}：${values.map((r,i)=>months[i]+' 月 ' +r.toFixed(2)).join('、')}</title></polyline>`).join('')}
+          <text x="407" y="17">10 月底 R²</text>
+          ${orderedOctober.map(({year,value,color},i)=>{
+            const labelY = 35+18*i;
+            return `<g class="loyo-end-label" style="color:${color}"><circle cx="368" cy="${y(value)}" r="2.7"/><line x1="370" y1="${y(value)}" x2="402" y2="${labelY-4}"/><text x="407" y="${labelY}">${year} · ${value.toFixed(3)}</text></g>`;
+          }).join('')}
         </svg>
-        <ul class="loyo-key">${loyoScores.map(([year],i)=>`<li style="--year-color:${colors[i]}">${year}</li>`).join('')}</ul>
+        <ul class="loyo-key" aria-label="留出年度圖例">${october.map(({year,color})=>`<li style="--year-color:${color}">${year}</li>`).join('')}</ul>
       </figure>
 
     </div>`;
