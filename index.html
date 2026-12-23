@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="以美國玉米帶為例，從一個真實衛星像元探索 Transformer 作物分類與 Cubist 季中單產預測。"><title>「玉」測產量？｜衛星遙測互動研究展</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="film-style.css"><link rel="stylesheet" href="results-motion.css"><link rel="preload" as="image" href="assets/hero-film-poster.webp"></head>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="以美國玉米帶為例，從一個真實衛星像元探索 Transformer 作物分類與 Cubist 季中單產預測。"><title>「玉」測產量？｜衛星遙測互動研究展</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="film-style.css"><link rel="stylesheet" href="results-motion.css"><link rel="preload" as="image" href="assets/hero-film-poster.webp"><link rel="stylesheet" href="model-explain.css"></head>
 <body>
 <header id="siteHeader" class="on-film">
   <a class="brand" href="#home" aria-label="「玉」測產量？首頁"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>「玉」測產量？</span></a>
@@ -35,12 +35,9 @@
   </div>
 </section>
 <section class="chapter dark" id="transformer"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Transformer · 作物分類</p><h2>如何辨識哪裡是玉米田？</h2></div></div>
-<div class="lab"><div class="lab-top"><div id="trTabs" class="steps" role="group" aria-label="Transformer 教學步驟"></div><div class="progress-track"><div id="trProgress"></div></div></div>
-<div class="lab-body" id="trBody" aria-live="polite"></div><div class="lab-foot"><button id="trPrev" class="outline">上一步</button><span id="trCount"></span><button id="trNext" class="primary">下一步</button></div></div>
-</div></section>
+<div id="transformer-model"></div></div></section>
 <section class="chapter light" id="cubist"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Cubist · 單產預測</p><h2>如何預測單位產量？</h2></div></div>
-<div class="lab light-lab"><div class="lab-top"><div class="steps" id="cuTabs" role="group" aria-label="Cubist 教學步驟"></div><div class="progress-track"><div id="cuProgress"></div></div></div><div class="lab-body" id="cuBody" aria-live="polite"></div><div class="lab-foot"><button id="cuPrev" class="outline">上一步</button><span id="cuCount"></span><button id="cuNext" class="primary">下一步</button></div></div>
-</div></section>
+<div id="cubist-model"></div></div></section>
 <section class="chapter light results-section" id="results"><div class="wrap">
 <div class="section-head"><div><p class="eyebrow">研究成果 · 2023</p><h2>更準的產量預測</h2></div></div>
 <div class="research-dashboard" aria-label="2023 年研究成果重點">
@@ -110,5 +107,5 @@
 </div>
 </div></section>
 </main><footer><div><strong>「玉」測產量？｜以美國玉米帶為例</strong><p>Zhang et al.（2025） · Johnson（2014） · NASA HLS/MODIS · USDA NASS/CDL</p></div><div><a href="https://doi.org/10.1016/j.rse.2025.114950" target="_blank" rel="noopener">Zhang（2025）</a> · <a href="https://www.nass.usda.gov/Research_and_Science/Cropland/docs/JohnsonRSE14_Yield.pdf" target="_blank" rel="noopener">Johnson（2014）</a></div></footer>
-<script src="data.js"></script><script src="app.js"></script><script src="film.js"></script><script src="results-motion.js"></script>
+<script src="data.js"></script><script src="app.js"></script><script src="model-explain.js"></script><script src="film.js"></script><script src="results-motion.js"></script>
 </body></html>

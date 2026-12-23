@@ -99,12 +99,10 @@
 
   const yieldChart = document.getElementById('countyYieldChart');
   if (yieldChart) {
-    const chartObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        yieldChart.classList.add('county-chart-playing');
-        chartObserver.disconnect();
-      }
-    }, {threshold: .25});
+    const chartObserver = new IntersectionObserver(entries =>
+      watch(entries, .25, chart => chart.classList.add('county-chart-playing'),
+        chart => chart.classList.remove('county-chart-playing')),
+    {threshold: [0, .25]});
     chartObserver.observe(yieldChart);
   }
 
