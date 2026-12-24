@@ -101,6 +101,7 @@
 @keyframes model-probability-grow {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 #transformer-model .model-step {background:#e3f2e6;color:#173c30;border-color:#a8c9b1}
 #transformer-model .model-classification .model-node {background:#f4faf5;color:#173c30;border-color:#a8c9b1}
+#transformer-model .model-embedding-intro .model-node {margin-top:12px;background:#f4faf5;color:#173c30;border-color:#a8c9b1}
 #transformer-model .model-probability-track {background:#c7ddcd}
 .model-embedding {margin-top:12px;padding:12px;border:1px solid #a8c9b1;border-radius:12px;background:#f4faf5}
 .embedding-row {display:flex;justify-content:space-between;align-items:center;gap:8px}

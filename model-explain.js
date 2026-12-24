@@ -7,20 +7,10 @@
   const node = text => `<div class="model-node model-enter">${text}</div>`;
   const arrow = '<div class="model-arrow model-enter" aria-hidden="true">↓</div>';
 
-  const embeddingRows = [
-    ['反射值', '', ['0.1','0.7','0.2']],
-    ['時間', '', ['0.2','0.1','0.2']],
-    ['感測器', '', ['0.1','0.0','0.1']],
-    ['7 月特徵向量', '', ['0.4','0.8','0.5']],
-  ];
   transformer.insertAdjacentHTML('afterbegin', step('特徵向量','',
     `<div class="model-embedding-intro">
-        <p>以 7 月為例，模型將三種資訊分別轉換成向量，再逐項相加。這串數字能讓模型看懂 7 月在整段生長過程中的樣子。</p>
-        <div class="model-embedding">${embeddingRows.map(([label,detail,values],i)=>`
-          ${i===1||i===2?'<div class="embedding-symbol" aria-label="加">＋</div>':''}
-          <div class="embedding-row model-enter"><div><strong>${label}</strong>${detail?`<small>${detail}</small>`:''}</div>
-          <div class="embedding-vector" aria-label="[${values.join(', ')}]">${values.map(v=>`<span>${v}</span>`).join('')}</div></div>`).join('')}</div>
-        <p></p>
+        <p>以 7 月為例，模型把反射值、觀測時間與感測器資訊編碼成一組向量，供模型整合不同日期的資訊。</p>
+        <div class="model-node model-enter"><strong>7 月特徵向量</strong> [0.4, 0.8, 0.5]（假設）</div>
       </div>`));
   const classificationExample = [
     ['玉米', '[2, 2, 1]', 3.2, '#338d68'],
